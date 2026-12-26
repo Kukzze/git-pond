@@ -1,0 +1,619 @@
+@font-face {
+  font-family: 'Klee One';
+  src: url('fonts/klee-one-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Klee One';
+  src: url('fonts/klee-one-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'M PLUS 1 Code';
+  src: url('fonts/mplus-1-code.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+/* The page is a sheet of paper and the pond is printed on it. */
+:root {
+  --paper: #f3e8cf;
+  --slip: #fbf4e2;
+  --ink: #17222d;
+  --soft: #5d5647;
+  --red: #b52d17;
+  --hair: #cdbd98;
+  --hand: 'Klee One', 'Segoe Print', system-ui, sans-serif;
+  --code: 'M PLUS 1 Code', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: light;
+  scrollbar-color: var(--hair) transparent;
+}
+
+body {
+  display: grid;
+  grid-template: 'brand pond' auto 'page pond' 1fr / minmax(300px, 23vw) 1fr;
+  gap: 0 26px;
+  height: 100dvh;
+  padding: 16px 16px 16px 28px;
+  background-color: var(--paper);
+  /* Fibres in the paper. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.013 .5' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .26 0 0 0 0 .12 0 0 0 .2 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23f)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font: 400 16px/1.5 var(--hand);
+  overflow-wrap: anywhere;
+}
+
+html[data-live] .demo,
+html:not([data-live]) .live {
+  display: none;
+}
+
+h1,
+h2,
+b,
+dt {
+  font-weight: 600;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+code,
+pre {
+  font-family: var(--code);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Red on paper, cream on water. One of the two always shows. */
+:focus-visible {
+  outline: 2px solid var(--slip);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--red);
+}
+
+.small {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.brand {
+  grid-area: brand;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0 18px;
+}
+
+.brand img {
+  rotate: -3deg;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.page {
+  grid-area: page;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow: auto;
+  padding: 2px 6px 2px 2px;
+  scrollbar-width: thin;
+}
+
+.page .live h2 {
+  margin-top: 22px;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: auto;
+}
+
+/* A command you can take with you. */
+.copy {
+  position: relative;
+  padding: 3px 10px 4px;
+  border: 1.5px solid var(--ink);
+  background: var(--slip);
+  text-align: left;
+}
+
+.copy code {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.copy:hover {
+  background: #fff;
+}
+
+.copy::after {
+  content: 'Copied' / '';
+  position: absolute;
+  inset: -1.5px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.copy.done::after {
+  opacity: 1;
+}
+
+.copy.big {
+  width: 100%;
+  margin: 12px 0 8px;
+  padding: 9px 12px 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.copy.big code {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stories,
+.log {
+  padding: 0;
+  list-style: none;
+}
+
+.stories button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+}
+
+.stories li:first-child button {
+  border-top: 1px solid var(--hair);
+}
+
+.stories button::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 8px 1px 0 2px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.stories button:hover {
+  background: #fbf4e2b0;
+}
+
+.stories [aria-current] {
+  font-weight: 600;
+}
+
+.stories [aria-current]::before {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.log li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--hair);
+}
+
+.log li:first-child {
+  font-weight: 600;
+}
+
+.log:not(:empty) + .nothing {
+  display: none;
+}
+
+.legend div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 46px;
+  margin-bottom: 7px;
+  padding-left: 71px;
+}
+
+.legend canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 58px;
+  height: 46px;
+  border: 1.5px solid var(--ink);
+  background: #1c5a6b;
+}
+
+.legend dt {
+  line-height: 1.2;
+}
+
+.legend dd {
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.pond {
+  grid-area: pond;
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 2px solid var(--ink);
+  background: linear-gradient(#0d2a40, #155064 55%, #246772);
+}
+
+.pond canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+#air {
+  cursor: grab;
+  touch-action: none;
+}
+
+#air.over {
+  cursor: pointer;
+}
+
+#air.held {
+  cursor: grabbing;
+}
+
+/* What just happened. */
+/* It grows upward, so the buttons at its bottom stay under your pointer. */
+.slip {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  width: min(540px, calc(100% - 36px));
+  padding: 14px 18px 8px;
+  border: 2px solid var(--ink);
+  background: var(--slip);
+  box-shadow: 4px 5px 0 #06182466;
+}
+
+html:not([data-live]) .slip {
+  min-height: 196px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: auto -8px 0 0;
+  padding-top: 6px;
+}
+
+html[data-live] .slip {
+  padding-bottom: 15px;
+}
+
+/* Only for screen readers. */
+.typed {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.where,
+.count {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.where {
+  flex: 1;
+}
+
+.count {
+  margin-right: 6px;
+  font-family: var(--code);
+}
+
+.player button {
+  width: 34px;
+  height: 34px;
+}
+
+.player svg {
+  display: block;
+  width: 18px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.player button:hover {
+  color: var(--red);
+}
+
+.player button:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.playing .start,
+.play:not(.playing) .pause {
+  display: none;
+}
+
+.command {
+  min-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.command code::before {
+  content: '$ ';
+  color: var(--red);
+}
+
+.command code:empty {
+  visibility: hidden;
+}
+
+.command.typing code::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--ink);
+  vertical-align: -2px;
+}
+
+.words {
+  transition: opacity 0.18s;
+}
+
+.typing + .words {
+  opacity: 0;
+}
+
+.say {
+  margin-top: 4px;
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.more {
+  margin-top: 3px;
+}
+
+.output {
+  margin-top: 6px;
+  max-height: 88px;
+  overflow: auto;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 9px;
+}
+
+.follow,
+.fold {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 3px 12px 4px;
+  border: 1.5px solid var(--ink);
+  background: var(--slip);
+}
+
+.follow {
+  right: auto;
+  left: 14px;
+}
+
+.fold {
+  top: auto;
+  bottom: 18px;
+}
+
+@media (max-width: 1090px) {
+  .fold {
+    top: 14px;
+    bottom: auto;
+  }
+}
+
+.follow:hover,
+.fold:hover {
+  background: #fff;
+}
+
+/* What is under the pointer. */
+.card {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: min(330px, calc(100% - 24px));
+  padding: 9px 13px 11px;
+  border: 1.5px solid var(--ink);
+  background: var(--slip);
+  box-shadow: 3px 4px 0 #06182455;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.card.pinned {
+  pointer-events: auto;
+}
+
+.card b {
+  display: block;
+  line-height: 1.3;
+}
+
+.card p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.card .copy {
+  margin-top: 7px;
+}
+
+.card:not(.pinned) .copy {
+  display: none;
+}
+
+html.folded body {
+  grid-template: 'pond' 1fr / 1fr;
+  padding: 10px;
+}
+
+html.folded :is(.brand, .page) {
+  display: none;
+}
+
+/* Next to a terminal, or on a phone. */
+@media (max-width: 860px) {
+  body {
+    grid-template: 'brand' auto 'pond' clamp(440px, 68dvh, 620px) 'page' auto / minmax(0, 1fr);
+    height: auto;
+    padding: 0 12px 24px;
+  }
+
+  .page {
+    overflow: visible;
+    padding: 22px 4px 0;
+  }
+
+  .slip {
+    left: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    padding: 11px 14px 6px;
+  }
+
+  html:not([data-live]) .slip {
+    min-height: 178px;
+  }
+
+  .say {
+    font-size: 19px;
+  }
+
+  .more {
+    font-size: 15px;
+  }
+
+  #air {
+    touch-action: pan-y;
+  }
+
+  html.folded body {
+    height: 100dvh;
+    padding: 6px;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 861px) {
+  html:not([data-live]) .slip {
+    min-height: 0;
+  }
+}
+
+/* kinds.html */
+body.kinds {
+  display: block;
+  height: auto;
+  max-width: 1080px;
+  margin: auto;
+  padding: 16px 24px 40px;
+}
+
+.kinds main {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.kinds canvas {
+  display: block;
+  width: 100%;
+  border: 2px solid var(--ink);
+  background: linear-gradient(#123f55, #1f6272);
+}
+
+.kinds figcaption {
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+/* A phone on its side: the words go next to the pond, not over it. */
+@media (max-height: 500px) {
+  .slip,
+  html:not([data-live]) .slip {
+    width: min(46%, 400px);
+    max-height: calc(100% - 20px);
+    min-height: 0;
+    overflow: auto;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 860px) {
+  body {
+    grid-template-rows: auto calc(100dvh - 24px) auto;
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>git-pond: your Git repo as a koi pond</title>
+    <meta
+      name="description"
+      content="Use Git in your own terminal and watch what every command does. Commits are lily pads, branches are koi, lost commits sink to the bottom."
+    />
+    <meta name="theme-color" content="#f3e8cf" />
+    <meta property="og:title" content="git-pond" />
+    <meta
+      property="og:description"
+      content="Your Git repo as a koi pond. Commits are lily pads, branches are koi, lost commits sink to the bottom."
+    />
+    <meta property="og:image" content="https://kukzze.github.io/git-pond/card.jpg" />
+    <meta property="og:url" content="https://kukzze.github.io/git-pond/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="stamp.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/klee-one-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/mplus-1-code.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <header class="brand">
+      <img src="stamp.svg" alt="" width="46" height="46" />
+      <div>
+        <h1>git-pond</h1>
+        <p class="demo">Your Git repo, as a koi pond.</p>
+        <p class="live">Watching <b class="repo">your repo</b></p>
+      </div>
+    </header>
+
+    <main class="pond">
+      <canvas id="water"></canvas>
+      <canvas id="air" role="img" aria-label="The pond. The text below says what is happening in it."></canvas>
+
+      <button class="fold live" type="button" aria-expanded="true" title="Hide the page">Only the pond</button>
+      <button class="follow" type="button" hidden>Back to the dragonfly</button>
+
+      <section class="slip" aria-label="What happened">
+        <p class="command demo" aria-hidden="true"><code></code></p>
+        <div class="words" aria-live="polite">
+          <p class="typed"></p>
+          <p class="say"></p>
+          <p class="more"></p>
+          <pre class="output" hidden></pre>
+          <p class="hint" hidden>
+            <span></span> <button class="copy" type="button"><code></code></button>
+          </p>
+        </div>
+        <div class="player demo">
+          <p class="where"></p>
+          <span class="count"></span>
+          <button class="back" type="button" title="One step back" aria-label="One step back">
+            <svg viewBox="0 0 16 16"><path d="M10.5 3.5 6 8l4.5 4.5" /></svg>
+          </button>
+          <button class="play" type="button" aria-label="Pause">
+            <svg viewBox="0 0 16 16">
+              <path class="pause" d="M5.5 3.5v9M10.5 3.5v9" />
+              <path class="start" d="M5 3v10l8-5z" />
+            </svg>
+          </button>
+          <button class="next" type="button" title="Next step" aria-label="Next step">
+            <svg viewBox="0 0 16 16"><path d="M5.5 3.5 10 8l-4.5 4.5" /></svg>
+          </button>
+        </div>
+      </section>
+      <div class="card" hidden></div>
+    </main>
+
+    <div class="page">
+      <section class="demo">
+        <p>Start it next to your terminal and use Git like you always do. The pond shows what each command did.</p>
+        <button class="copy big" type="button"><code>npx github:Kukzze/git-pond</code></button>
+        <p class="small">Needs Git and Node 22.4 or newer. It only reads your repo, and nothing leaves your machine.</p>
+      </section>
+
+      <section class="demo">
+        <h2>Or watch a story here</h2>
+        <ol class="stories"></ol>
+      </section>
+
+      <section class="live">
+        <p>Keep it next to your terminal and use Git like you always do.</p>
+        <h2>What happened</h2>
+        <ol class="log"></ol>
+        <p class="small nothing">Nothing yet. Try <code>git switch -c koi</code>.</p>
+      </section>
+
+      <section>
+        <h2>What is what</h2>
+        <dl class="legend"></dl>
+      </section>
+
+      <footer class="small">
+        <a href="https://github.com/Kukzze/git-pond">Source on GitHub</a>
+        <a href="kinds.html">All the koi</a>
+        <a href="https://github.com/Kukzze/git-pond/blob/main/CONTRIBUTING.md">Add a koi or a story</a>
+      </footer>
+    </div>
+  </body>
+</html>
