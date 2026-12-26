@@ -1,0 +1,11 @@
+# Your first commit
+> From an empty folder to a tagged version.
+
+. git init --quiet -b main
+
+$ echo "water" > chai.txt
+$ git add chai.txt
+$ git commit -m "Boil water"
+$ echo "tea leaves" >> chai.txt
+$ git commit -am "Add tea leaves"
+$ git tag v1

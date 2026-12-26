@@ -1,0 +1,21 @@
+# A branch and a merge
+> Try something on the side, then bring it home.
+
+. git init --quiet -b main
+. echo "water" > chai.txt
+. git add .
+. git commit --quiet -m "Boil water"
+. echo "tea leaves" >> chai.txt
+. git commit --quiet -am "Add tea leaves"
+. echo "milk" >> chai.txt
+. git commit --quiet -am "Pour in milk"
+
+$ git switch -c masala
+$ echo "cardamom" > masala.txt
+$ git add masala.txt
+$ git commit -m "Add cardamom"
+$ git switch main
+$ echo "sugar" >> chai.txt
+$ git commit -am "Add sugar"
+$ git merge masala
+$ git branch -d masala

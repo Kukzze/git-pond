@@ -1,0 +1,21 @@
+# Lost commits, found again
+> git reset --hard looks scary. Watch where the commits go.
+
+. git init --quiet -b main
+. echo "water" > chai.txt
+. git add .
+. git commit --quiet -m "Boil water"
+. echo "tea leaves" >> chai.txt
+. git commit --quiet -am "Add tea leaves"
+. echo "ginger" >> chai.txt
+. git commit --quiet -am "Crush some ginger"
+. echo "milk" >> chai.txt
+. git commit --quiet -am "Pour in milk"
+. echo "two sugars" >> chai.txt
+. git commit --quiet -am "Two sugars"
+
+$ git reset --hard HEAD~3
+$ git reflog -3
+$ git branch rescue <HEAD@{1}>
+$ git merge rescue
+$ git branch -d rescue

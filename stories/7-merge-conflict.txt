@@ -1,0 +1,18 @@
+# A merge conflict
+> Both sides changed the same line, so Git asks you.
+
+. git init --quiet -b main
+. echo "one sugar" > chai.txt
+. git add .
+. git commit --quiet -m "One sugar"
+. git switch --quiet -c sweet
+. echo "three sugars" > chai.txt
+. git commit --quiet -am "Three sugars"
+. git switch --quiet main
+. echo "no sugar" > chai.txt
+. git commit --quiet -am "No sugar"
+
+$ git merge sweet
+$ echo "two sugars" > chai.txt
+$ git add chai.txt
+$ git commit -m "Meet in the middle"

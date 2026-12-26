@@ -1,0 +1,16 @@
+# The stash turtle
+> Half done, and something urgent comes up.
+
+. git init --quiet -b main
+. echo "water" > chai.txt
+. git add .
+. git commit --quiet -m "Boil water"
+. echo "tea leaves\nmilk" >> chai.txt
+. git commit --quiet -am "Add tea and milk"
+
+$ echo "a new idea" > idea.txt
+$ git add idea.txt
+$ git stash
+$ echo "sugar" >> chai.txt
+$ git commit -am "Forgot the sugar"
+$ git stash pop

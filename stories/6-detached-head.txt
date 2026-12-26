@@ -1,0 +1,20 @@
+# Detached HEAD, no panic
+> You are standing on a commit instead of a branch. That is all it means.
+
+. git init --quiet -b main
+. echo "water" > chai.txt
+. git add .
+. git commit --quiet -m "Boil water"
+. echo "tea leaves" >> chai.txt
+. git commit --quiet -am "Add tea leaves"
+. echo "milk" >> chai.txt
+. git commit --quiet -am "Pour in milk"
+. echo "sugar" >> chai.txt
+. git commit --quiet -am "Add sugar"
+
+$ git switch --detach HEAD~2
+$ echo "lemon" > lemon.txt
+$ git add lemon.txt
+$ git commit -m "What if lemon"
+$ git switch main
+$ git switch -c lemon-tea <HEAD@{1}>

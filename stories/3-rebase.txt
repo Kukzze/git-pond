@@ -1,0 +1,23 @@
+# Rebase makes copies
+> It does not move your commits. It writes them again somewhere else.
+
+. git init --quiet -b main
+. echo "water" > chai.txt
+. git add .
+. git commit --quiet -m "Boil water"
+. echo "tea leaves" >> chai.txt
+. git commit --quiet -am "Add tea leaves"
+. git switch --quiet -c masala
+. echo "cardamom" > masala.txt
+. git add .
+. git commit --quiet -m "Add cardamom"
+. echo "cloves" >> masala.txt
+. git commit --quiet -am "Add cloves"
+. git switch --quiet main
+. echo "milk" >> chai.txt
+. git commit --quiet -am "Pour in milk"
+
+$ git switch masala
+$ git rebase main
+$ git switch main
+$ git merge masala

@@ -1,0 +1,25 @@
+# Push, fetch and pull
+> What you know about the remote is only as new as your last fetch.
+
+. git init --quiet -b main
+. echo "water" > chai.txt
+. git add .
+. git commit --quiet -m "Boil water"
+. echo "tea leaves" >> chai.txt
+. git commit --quiet -am "Add tea leaves"
+. remote
+
+$ echo "milk" >> chai.txt
+$ git commit -am "Pour in milk"
+$ git push
+
+friend git pull --quiet
+friend echo "biscuits" > snacks.txt
+friend git add .
+friend git commit --quiet -m "Bring biscuits"
+friend echo "rusk" >> snacks.txt
+friend git commit --quiet -am "And some rusk"
+friend git push --quiet
+
+$ git fetch
+$ git pull
